@@ -1,0 +1,5 @@
+# Agent: poganka-curator
+# Lightweight/fast tier for Summarizer, Literature Reviewer, Lemma Extractor, Process Advisor.
+# Optional: set `model = "gpt-5-mini"` (or your preferred fast Codex model) to cut token costs further.
+model_reasoning_effort = "low"
+sandbox_mode = "workspace-write"

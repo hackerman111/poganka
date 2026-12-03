@@ -1,0 +1,3 @@
+# Agent: poganka-prover
+# Strong reasoning model inherited from main Codex config.toml
+sandbox_mode = "workspace-write"

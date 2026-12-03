@@ -1,0 +1,58 @@
+{
+  "description": "Poganka multi-agent proof discovery lifecycle hooks for OpenAI Codex CLI",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .agents/hooks/session_start.py --runtime codex"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .agents/hooks/pre_invocation.py --runtime codex"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task|spawn_agent|Write|Edit|MultiEdit|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .agents/hooks/pre_tool_use.py --runtime codex"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Agent|Task|spawn_agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .agents/hooks/post_tool_use.py --runtime codex"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .agents/hooks/stop_gate.py --runtime codex"
+          }
+        ]
+      }
+    ]
+  }
+}
